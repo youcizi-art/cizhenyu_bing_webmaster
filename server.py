@@ -247,7 +247,8 @@ def serve() -> None:
                     "jsonrpc": "2.0",
                     "id": msg_id,
                     "result": {
-                        "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]
+                        "isError": not bool(isinstance(result, dict) and result.get("ok", True)),
+                        "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
                     },
                 }
             )
